@@ -1,0 +1,152 @@
+/* App.css */
+:root {
+  --primary: #5D3FD3;
+  --accent: #FF4E50;
+  --sunny: #F9D423;
+  --glass: rgba(255, 255, 255, 0.4);
+  --border: rgba(255, 255, 255, 0.6);
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Vibrant Animated Background */
+.canvas {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Multi-color gradient background */
+  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  overflow: hidden;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Floating "Life" Bubbles */
+.bubble {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  backdrop-filter: blur(5px);
+  animation: float 8s infinite ease-in-out;
+  z-index: 1;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-40px) rotate(20deg); }
+}
+
+/* Main White-Glass Card */
+.birthday-card {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: row;
+  width: 90%;
+  max-width: 950px;
+  background: var(--glass);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 2px solid var(--border);
+  border-radius: 50px;
+  overflow: hidden;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.15);
+}
+
+/* Photo Side */
+.photo-side {
+  flex: 1.2;
+  height: 580px;
+  position: relative;
+  overflow: hidden;
+}
+
+.photo-side img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s ease;
+}
+
+.birthday-card:hover .photo-side img {
+  transform: scale(1.08);
+}
+
+/* Content Side */
+.content-side {
+  flex: 1;
+  padding: 60px;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+h1 {
+  font-size: 4rem;
+  color: #fff;
+  margin: 0;
+  line-height: 1;
+  text-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  font-weight: 900;
+}
+
+.highlight {
+  display: block;
+  color: #fff;
+  background: linear-gradient(to right, #F9D423, #FF4E50);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+p {
+  color: #444;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  font-weight: 500;
+  margin-top: 25px;
+}
+
+/* Colorful Button */
+.cta-button {
+  margin-top: 35px;
+  padding: 18px 30px;
+  background: #fff;
+  color: var(--primary);
+  border: none;
+  border-radius: 50px;
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.cta-button:hover {
+  transform: scale(1.1) rotate(-2deg);
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 15px 30px rgba(93, 63, 211, 0.4);
+}
+
+/* Responsive Layout */
+@media (max-width: 768px) {
+  .birthday-card { flex-direction: column; width: 95%; border-radius: 30px; }
+  .photo-side { height: 320px; }
+  .content-side { padding: 30px; text-align: center; }
+  h1 { font-size: 2.8rem; }
+}
