@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/MariaBirthday/static/css/main.e4a51622.css",
+    "main.js": "/MariaBirthday/static/js/main.9406af8f.js",
+    "static/js/453.f7820fe5.chunk.js": "/MariaBirthday/static/js/453.f7820fe5.chunk.js",
+    "index.html": "/MariaBirthday/index.html",
+    "main.e4a51622.css.map": "/MariaBirthday/static/css/main.e4a51622.css.map",
+    "main.9406af8f.js.map": "/MariaBirthday/static/js/main.9406af8f.js.map",
+    "453.f7820fe5.chunk.js.map": "/MariaBirthday/static/js/453.f7820fe5.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.e4a51622.css",
+    "static/js/main.9406af8f.js"
+  ]
+}
